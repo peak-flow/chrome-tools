@@ -19,6 +19,7 @@ if (window.__peakflowSpeed) {
     const videos = new Set();
     let activeVideo = null;
     let previousSpeed = null; // for R/G toggle memory
+    let displayPinned = false; // V key toggles persistent display
 
     // --- Helpers ---
 
@@ -151,9 +152,29 @@ if (window.__peakflowSpeed) {
       indicator.style.opacity = '1';
 
       clearTimeout(indicator._hideTimer);
-      indicator._hideTimer = setTimeout(() => {
+      if (!displayPinned) {
+        indicator._hideTimer = setTimeout(() => {
+          indicator.style.opacity = '0';
+        }, 800);
+      }
+    }
+
+    function toggleDisplay() {
+      displayPinned = !displayPinned;
+      const video = pickActiveVideo();
+      if (!video) return;
+
+      const parent = video.parentElement;
+      if (!parent) return;
+      const indicator = parent.querySelector('#__pf-speed-indicator');
+
+      if (displayPinned) {
+        // Pin it visible — show current speed
+        showSpeedIndicator(video, roundSpeed(video.playbackRate));
+      } else if (indicator) {
+        // Unpin — fade out
         indicator.style.opacity = '0';
-      }, 800);
+      }
     }
 
     // --- Keyboard handler ---
@@ -197,6 +218,10 @@ if (window.__peakflowSpeed) {
           break;
         case 'g':
           api.preferredSpeed();
+          handled = true;
+          break;
+        case 'v':
+          toggleDisplay();
           handled = true;
           break;
       }
