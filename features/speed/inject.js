@@ -5,7 +5,6 @@
 if (window.__peakflowSpeed) {
   // Already running — do nothing
 } else {
-  window.__peakflowSpeed = true;
 
   (function () {
     'use strict';
@@ -64,6 +63,53 @@ if (window.__peakflowSpeed) {
       video.playbackRate = clamped;
       showSpeedIndicator(video, clamped);
     }
+
+    // --- Public API (called by service worker via executeScript) ---
+
+    window.__peakflowSpeed = {
+      getSpeed() {
+        const video = pickActiveVideo();
+        return video ? roundSpeed(video.playbackRate) : null;
+      },
+      adjustSpeed(delta) {
+        const video = pickActiveVideo();
+        if (!video) return null;
+        setSpeed(video, video.playbackRate + delta);
+        return roundSpeed(video.playbackRate);
+      },
+      doSetSpeed(speed) {
+        const video = pickActiveVideo();
+        if (!video) return null;
+        setSpeed(video, speed);
+        return roundSpeed(video.playbackRate);
+      },
+      resetSpeed() {
+        const video = pickActiveVideo();
+        if (!video) return null;
+        const current = roundSpeed(video.playbackRate);
+        if (current === 1.0 && previousSpeed !== null && previousSpeed !== 1.0) {
+          setSpeed(video, previousSpeed);
+          previousSpeed = null;
+        } else {
+          previousSpeed = current;
+          setSpeed(video, 1.0);
+        }
+        return roundSpeed(video.playbackRate);
+      },
+      preferredSpeed() {
+        const video = pickActiveVideo();
+        if (!video) return null;
+        const current = roundSpeed(video.playbackRate);
+        if (current === PREFERRED_SPEED && previousSpeed !== null && previousSpeed !== PREFERRED_SPEED) {
+          setSpeed(video, previousSpeed);
+          previousSpeed = null;
+        } else {
+          previousSpeed = current;
+          setSpeed(video, PREFERRED_SPEED);
+        }
+        return roundSpeed(video.playbackRate);
+      },
+    };
 
     // --- Speed indicator (brief overlay flash) ---
 
@@ -135,42 +181,24 @@ if (window.__peakflowSpeed) {
       const key = e.key.toLowerCase();
       let handled = false;
 
+      const api = window.__peakflowSpeed;
       switch (key) {
-        case 'd': // Increase speed
-          setSpeed(video, video.playbackRate + SPEED_STEP);
+        case 'd':
+          api.adjustSpeed(SPEED_STEP);
           handled = true;
           break;
-
-        case 's': // Decrease speed
-          setSpeed(video, video.playbackRate - SPEED_STEP);
+        case 's':
+          api.adjustSpeed(-SPEED_STEP);
           handled = true;
           break;
-
-        case 'r': { // Reset to 1.0x (toggle: press again to restore previous)
-          const current = roundSpeed(video.playbackRate);
-          if (current === 1.0 && previousSpeed !== null && previousSpeed !== 1.0) {
-            setSpeed(video, previousSpeed);
-            previousSpeed = null;
-          } else {
-            previousSpeed = current;
-            setSpeed(video, 1.0);
-          }
+        case 'r':
+          api.resetSpeed();
           handled = true;
           break;
-        }
-
-        case 'g': { // Preferred speed (toggle: press again to restore previous)
-          const current = roundSpeed(video.playbackRate);
-          if (current === PREFERRED_SPEED && previousSpeed !== null && previousSpeed !== PREFERRED_SPEED) {
-            setSpeed(video, previousSpeed);
-            previousSpeed = null;
-          } else {
-            previousSpeed = current;
-            setSpeed(video, PREFERRED_SPEED);
-          }
+        case 'g':
+          api.preferredSpeed();
           handled = true;
           break;
-        }
       }
 
       if (handled) {
