@@ -18,12 +18,27 @@ chrome.tabs.onUpdated.addListener((tabId, changeInfo, tab) => {
   });
 });
 
+// --- Pause all audible tabs ---
+async function pauseAllTabs() {
+  const tabs = await chrome.tabs.query({ audible: true });
+  for (const tab of tabs) {
+    chrome.scripting.executeScript({
+      target: { tabId: tab.id },
+      world: 'MAIN',
+      func: () => {
+        document.querySelectorAll('video, audio').forEach(el => el.pause());
+      },
+    }).catch(() => {});
+  }
+}
+
 // Handle keyboard commands registered in manifest.json
 chrome.commands.onCommand.addListener((command) => {
   switch (command) {
     case 'tab-to-window': tabToWindow(); break;
     case 'merge-windows': mergeWindows(); break;
     case 'sort-tabs-url': sortTabsByUrl(); break;
+    case 'pause-all': pauseAllTabs(); break;
   }
 });
 

@@ -43,6 +43,12 @@
         "default": "Alt+S"
       },
       "description": "Sort tabs by URL"
+    },
+    "pause-all": {
+      "suggested_key": {
+        "default": "Alt+P"
+      },
+      "description": "Pause all playing tabs"
     }
   },
   "minimum_chrome_version": "110"
