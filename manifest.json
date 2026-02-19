@@ -1,0 +1,44 @@
+{
+  "manifest_version": 3,
+  "name": "Peakflow Tools",
+  "version": "0.1.0",
+  "description": "Unified tab management, volume control, and video speed tools",
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_title": "Peakflow Tools"
+  },
+  "background": {
+    "service_worker": "service-worker.js",
+    "type": "module"
+  },
+  "permissions": [
+    "tabs",
+    "storage"
+  ],
+  "commands": {
+    "tab-to-window": {
+      "suggested_key": {
+        "default": "Alt+X"
+      },
+      "description": "Move tab to new window"
+    },
+    "merge-windows": {
+      "suggested_key": {
+        "default": "Alt+M"
+      },
+      "description": "Merge all windows"
+    },
+    "sort-tabs-url": {
+      "suggested_key": {
+        "default": "Alt+S"
+      },
+      "description": "Sort tabs by URL"
+    }
+  },
+  "minimum_chrome_version": "110"
+}
