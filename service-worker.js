@@ -33,6 +33,13 @@ async function callSpeedApi(action, value) {
   const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
   if (!tab?.id || !tab.url?.startsWith('http')) return null;
 
+  // Ensure inject.js is loaded (idempotent — double-injection guard inside)
+  await chrome.scripting.executeScript({
+    target: { tabId: tab.id },
+    world: 'MAIN',
+    files: ['features/speed/inject.js'],
+  }).catch(() => {});
+
   try {
     const results = await chrome.scripting.executeScript({
       target: { tabId: tab.id },
