@@ -56,3 +56,18 @@ async function loadAudibleTabs() {
 }
 
 loadAudibleTabs();
+
+document.getElementById('btn-pause-all').addEventListener('click', async () => {
+  const tabs = await chrome.tabs.query({ audible: true });
+  for (const tab of tabs) {
+    chrome.scripting.executeScript({
+      target: { tabId: tab.id },
+      world: 'MAIN',
+      func: () => {
+        document.querySelectorAll('video, audio').forEach(el => el.pause());
+      },
+    }).catch(() => {});
+  }
+  // Refresh the list after a brief delay
+  setTimeout(loadAudibleTabs, 500);
+});
