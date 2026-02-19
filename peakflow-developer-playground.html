@@ -1,0 +1,965 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Peakflow Tools — Developer Playground</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: #0d1117;
+  color: #c9d1d9;
+  min-height: 100vh;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  grid-template-rows: auto 1fr auto;
+  min-height: 100vh;
+}
+
+header {
+  grid-column: 1 / -1;
+  padding: 16px 24px;
+  background: #161b22;
+  border-bottom: 1px solid #30363d;
+}
+
+header h1 { font-size: 18px; color: #f0f6fc; font-weight: 600; }
+header p { font-size: 12px; color: #8b949e; margin-top: 4px; }
+
+.sidebar {
+  background: #161b22;
+  border-right: 1px solid #30363d;
+  padding: 12px 0;
+  overflow-y: auto;
+}
+
+.sidebar h2 {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: #8b949e;
+  padding: 8px 16px 6px;
+  font-weight: 500;
+}
+
+.feature-btn {
+  display: block;
+  width: 100%;
+  padding: 8px 16px;
+  background: none;
+  border: none;
+  color: #c9d1d9;
+  font-size: 13px;
+  text-align: left;
+  cursor: pointer;
+  border-left: 3px solid transparent;
+  transition: all 0.15s;
+}
+
+.feature-btn:hover { background: #1c2128; }
+.feature-btn.active { background: #1c2128; border-left-color: #58a6ff; color: #f0f6fc; }
+
+.feature-btn .badge {
+  display: inline-block;
+  font-size: 10px;
+  padding: 1px 6px;
+  border-radius: 10px;
+  margin-left: 6px;
+  font-weight: 500;
+}
+
+.badge-sw { background: #1f3a1f; color: #3fb950; }
+.badge-page { background: #3a2a1f; color: #d29922; }
+.badge-popup { background: #1f2a3a; color: #58a6ff; }
+.badge-audio { background: #2a1f3a; color: #bc8cff; }
+
+.main {
+  padding: 24px 32px;
+  overflow-y: auto;
+}
+
+.feature-header {
+  margin-bottom: 20px;
+}
+
+.feature-header h2 {
+  font-size: 22px;
+  color: #f0f6fc;
+  margin-bottom: 6px;
+}
+
+.feature-header .desc {
+  font-size: 14px;
+  color: #8b949e;
+  line-height: 1.5;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.card {
+  background: #161b22;
+  border: 1px solid #30363d;
+  border-radius: 8px;
+  padding: 16px;
+}
+
+.card h3 {
+  font-size: 13px;
+  color: #58a6ff;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 10px;
+  font-weight: 500;
+}
+
+.card ul {
+  list-style: none;
+  padding: 0;
+}
+
+.card li {
+  font-size: 13px;
+  padding: 3px 0;
+  color: #c9d1d9;
+}
+
+.card li code {
+  background: #1c2128;
+  padding: 1px 5px;
+  border-radius: 3px;
+  font-family: 'SF Mono', 'Fira Code', monospace;
+  font-size: 12px;
+  color: #79c0ff;
+}
+
+.api-tag {
+  display: inline-block;
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: #1f2a3a;
+  color: #58a6ff;
+  font-family: monospace;
+  margin: 2px 2px 2px 0;
+}
+
+pre {
+  background: #0d1117;
+  border: 1px solid #30363d;
+  border-radius: 8px;
+  padding: 16px;
+  overflow-x: auto;
+  font-family: 'SF Mono', 'Fira Code', monospace;
+  font-size: 12px;
+  line-height: 1.6;
+  color: #c9d1d9;
+  margin-bottom: 16px;
+}
+
+pre .comment { color: #8b949e; }
+pre .keyword { color: #ff7b72; }
+pre .string { color: #a5d6ff; }
+pre .func { color: #d2a8ff; }
+pre .api { color: #79c0ff; }
+
+.arch-diagram {
+  background: #0d1117;
+  border: 1px solid #30363d;
+  border-radius: 8px;
+  padding: 20px;
+  margin-bottom: 16px;
+  font-family: monospace;
+  font-size: 12px;
+  line-height: 1.8;
+  color: #8b949e;
+  white-space: pre;
+  overflow-x: auto;
+}
+
+.arch-diagram .highlight { color: #58a6ff; font-weight: bold; }
+.arch-diagram .arrow { color: #3fb950; }
+.arch-diagram .context { color: #d29922; }
+
+.section-label {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: #8b949e;
+  margin: 20px 0 8px;
+  font-weight: 500;
+}
+
+.build-your-own {
+  background: #1a2332;
+  border: 1px solid #1f3a5f;
+  border-radius: 8px;
+  padding: 16px;
+  margin-top: 16px;
+}
+
+.build-your-own h3 {
+  font-size: 13px;
+  color: #58a6ff;
+  margin-bottom: 8px;
+}
+
+.build-your-own ol {
+  padding-left: 20px;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.build-your-own code {
+  background: #0d1117;
+  padding: 1px 5px;
+  border-radius: 3px;
+  font-family: monospace;
+  font-size: 12px;
+  color: #79c0ff;
+}
+
+.prompt-bar {
+  grid-column: 1 / -1;
+  background: #161b22;
+  border-top: 1px solid #30363d;
+  padding: 12px 24px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.prompt-bar .prompt-text {
+  flex: 1;
+  font-family: monospace;
+  font-size: 12px;
+  color: #c9d1d9;
+  background: #0d1117;
+  padding: 8px 12px;
+  border-radius: 6px;
+  border: 1px solid #30363d;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.copy-btn {
+  padding: 8px 16px;
+  background: #238636;
+  border: none;
+  border-radius: 6px;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.copy-btn:hover { background: #2ea043; }
+.copy-btn.copied { background: #1f6feb; }
+
+.gotcha {
+  background: #2a1f1f;
+  border-left: 3px solid #f85149;
+  padding: 10px 14px;
+  border-radius: 0 6px 6px 0;
+  margin: 8px 0;
+  font-size: 13px;
+}
+
+.gotcha strong { color: #f85149; }
+</style>
+</head>
+<body>
+<div class="layout">
+  <header>
+    <h1>Peakflow Tools — Developer Reference</h1>
+    <p>Interactive guide to Chrome Extension patterns. Click a feature to explore its architecture, APIs, and code.</p>
+  </header>
+
+  <nav class="sidebar">
+    <h2>Tab Management</h2>
+    <button class="feature-btn active" data-feature="tab-to-window">Tab to Window <span class="badge badge-sw">SW</span></button>
+    <button class="feature-btn" data-feature="merge-windows">Merge Windows <span class="badge badge-sw">SW</span></button>
+    <button class="feature-btn" data-feature="sort-tabs">Sort Tabs by URL <span class="badge badge-sw">SW</span></button>
+
+    <h2>Video Speed</h2>
+    <button class="feature-btn" data-feature="speed-control">Keyboard Speed (D/S/R/G) <span class="badge badge-page">PAGE</span></button>
+    <button class="feature-btn" data-feature="toggle-display">Toggle Display (V) <span class="badge badge-page">PAGE</span></button>
+    <button class="feature-btn" data-feature="video-detection">Auto Video Detection <span class="badge badge-page">PAGE</span></button>
+
+    <h2>Volume</h2>
+    <button class="feature-btn" data-feature="volume-boost">Volume Boost (0-300%) <span class="badge badge-audio">AUDIO</span></button>
+
+    <h2>Audible Tabs</h2>
+    <button class="feature-btn" data-feature="audible-list">Audible Tabs List <span class="badge badge-popup">POPUP</span></button>
+    <button class="feature-btn" data-feature="pause-all">Pause All <span class="badge badge-popup">POPUP</span></button>
+
+    <h2>Architecture</h2>
+    <button class="feature-btn" data-feature="overview">Extension Architecture <span class="badge badge-sw">ARCH</span></button>
+    <button class="feature-btn" data-feature="injection">MAIN World Injection <span class="badge badge-page">KEY</span></button>
+  </nav>
+
+  <main class="main" id="content"></main>
+
+  <div class="prompt-bar">
+    <div class="prompt-text" id="prompt-text">Select a feature to generate an implementation prompt.</div>
+    <button class="copy-btn" id="copy-btn">Copy Prompt</button>
+  </div>
+</div>
+
+<script>
+const features = {
+  'overview': {
+    title: 'Extension Architecture',
+    desc: 'How Peakflow Tools is structured — execution contexts, file layout, and communication patterns.',
+    prompt: 'Explain the architecture of a Chrome MV3 extension that uses ES module service worker, popup with namespace pattern, and chrome.scripting.executeScript({world: "MAIN"}) for page-context injection. Cover the 3 execution contexts (service worker, popup, page) and how they communicate.',
+    render: () => `
+      <div class="arch-diagram"><span class="context">┌─────────────────────────────────────────────────────────┐</span>
+<span class="context">│  SERVICE WORKER (background, persistent-ish)            │</span>
+<span class="context">│</span>  <span class="highlight">service-worker.js</span> — ES module imports
+<span class="context">│</span>  ├── features/tabs/tab-to-window.js
+<span class="context">│</span>  ├── features/tabs/merge-windows.js
+<span class="context">│</span>  ├── features/tabs/sort-tabs.js
+<span class="context">│</span>  └── shared/constants.js
+<span class="context">│</span>
+<span class="context">│</span>  Listens: chrome.commands, chrome.runtime.onMessage,
+<span class="context">│</span>           chrome.tabs.onUpdated
+<span class="context">│</span>
+<span class="context">│</span>  <span class="arrow">──executeScript({world:"MAIN"})──▶</span> inject.js into pages
+<span class="context">└─────────────────────────────────────────────────────────┘</span>
+         <span class="arrow">▲ chrome.runtime.sendMessage</span>        <span class="arrow">│ chrome.scripting</span>
+         <span class="arrow">│</span>                                    <span class="arrow">▼</span>
+<span class="context">┌──────────────────────┐</span>    <span class="context">┌──────────────────────────────┐</span>
+<span class="context">│  POPUP (ephemeral)   │</span>    <span class="context">│  PAGE CONTEXT (MAIN world)   │</span>
+<span class="context">│</span>  popup.html/js/css    <span class="context">│</span>    <span class="context">│</span>  inject.js — speed controls
+<span class="context">│</span>                      <span class="context">│</span>    <span class="context">│</span>  Web Audio — volume boost
+<span class="context">│</span>  Also calls           <span class="context">│</span>    <span class="context">│</span>
+<span class="context">│</span>  <span class="highlight">executeScript</span>       <span class="context">│</span>    <span class="context">│</span>  Exposes: window.__peakflowSpeed
+<span class="context">│</span>  directly for volume  <span class="context">│</span>    <span class="context">│</span>  Has: MutationObserver, keydown
+<span class="context">└──────────────────────┘</span>    <span class="context">└──────────────────────────────┘</span></div>
+
+      <div class="cards">
+        <div class="card">
+          <h3>Key Pattern: No Content Script Bridge</h3>
+          <ul>
+            <li>Traditional extensions use content scripts as a relay between popup and page</li>
+            <li>Peakflow skips this — uses <code>chrome.scripting.executeScript({world: "MAIN"})</code> directly</li>
+            <li>Popup and service worker can both call executeScript</li>
+            <li>Eliminates <code>window.postMessage("*")</code> security risk</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>File Structure (Approach B)</h3>
+          <ul>
+            <li><code>manifest.json</code> — MV3, 4 keyboard commands</li>
+            <li><code>service-worker.js</code> — ES module entry point</li>
+            <li><code>features/tabs/</code> — Tab management modules</li>
+            <li><code>features/speed/inject.js</code> — Page-context script</li>
+            <li><code>popup/</code> — HTML + JS + CSS</li>
+            <li><code>shared/constants.js</code> — Action names</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Permissions</h3>
+          <ul>
+            <li><code>tabs</code> — Query and move tabs</li>
+            <li><code>storage</code> — Persist settings</li>
+            <li><code>scripting</code> — executeScript into pages</li>
+            <li><code>host_permissions: ["http://*/*", "https://*/*"]</code></li>
+            <li>No <code>activeTab</code>, <code>tabCapture</code>, or <code>offscreen</code></li>
+          </ul>
+        </div>
+      </div>
+    `
+  },
+
+  'injection': {
+    title: 'MAIN World Injection Pattern',
+    desc: 'The key architectural pattern — injecting code into the page context without a content script bridge.',
+    prompt: 'Create a Chrome MV3 extension that injects a script into the page MAIN world using chrome.scripting.executeScript({world: "MAIN"}). The script should expose a public API on window.__myExtension that the service worker can call via subsequent executeScript calls with func parameter. Include double-injection guard and explain why this avoids web_accessible_resources.',
+    render: () => `
+      <div class="section-label">The Problem</div>
+      <div class="card" style="margin-bottom:16px">
+        <h3>Why MAIN World?</h3>
+        <ul>
+          <li>Content scripts run in an <strong>isolated world</strong> — they can't access <code>video.playbackRate</code> or <code>AudioContext</code></li>
+          <li>To control media, you need code running in the <strong>page's JavaScript context</strong></li>
+          <li>Traditional approach: inject via <code>&lt;script src="chrome-extension://..."&gt;</code> → requires <code>web_accessible_resources</code> → any site can fingerprint your extension</li>
+          <li>Better: <code>chrome.scripting.executeScript({world: "MAIN"})</code> — no web_accessible_resources needed</li>
+        </ul>
+      </div>
+
+      <div class="section-label">Injection (service-worker.js)</div>
+      <pre><span class="comment">// Inject when pages finish loading</span>
+<span class="api">chrome.tabs.onUpdated</span>.<span class="func">addListener</span>((tabId, changeInfo, tab) => {
+  <span class="keyword">if</span> (changeInfo.status !== <span class="string">'complete'</span>) <span class="keyword">return</span>;
+  <span class="keyword">if</span> (!tab.url?.startsWith(<span class="string">'http'</span>)) <span class="keyword">return</span>;
+
+  <span class="api">chrome.scripting</span>.<span class="func">executeScript</span>({
+    target: { tabId },
+    world: <span class="string">'MAIN'</span>,          <span class="comment">// page context, not isolated</span>
+    files: [<span class="string">'features/speed/inject.js'</span>],
+  }).<span class="func">catch</span>(() => {});       <span class="comment">// silently fail for chrome:// pages</span>
+});</pre>
+
+      <div class="section-label">Double-Injection Guard (inject.js)</div>
+      <pre><span class="comment">// SPA navigations may re-trigger injection</span>
+<span class="keyword">if</span> (window.__peakflowSpeed) {
+  <span class="comment">// Already running — do nothing</span>
+} <span class="keyword">else</span> {
+  window.__peakflowSpeed = {
+    <span class="func">getSpeed</span>() { <span class="comment">/* ... */</span> },
+    <span class="func">adjustSpeed</span>(delta) { <span class="comment">/* ... */</span> },
+  };
+  <span class="comment">// Set up MutationObserver, keyboard listener, etc.</span>
+}</pre>
+
+      <div class="section-label">Calling the API from Service Worker or Popup</div>
+      <pre><span class="comment">// No content script needed — call directly into MAIN world</span>
+<span class="keyword">const</span> results = <span class="keyword">await</span> <span class="api">chrome.scripting</span>.<span class="func">executeScript</span>({
+  target: { tabId },
+  world: <span class="string">'MAIN'</span>,
+  <span class="func">func</span>: (action, value) => {
+    <span class="keyword">const</span> api = window.__peakflowSpeed;
+    <span class="keyword">if</span> (!api) <span class="keyword">return</span> <span class="keyword">null</span>;
+    <span class="keyword">return</span> api[action]?.(value);
+  },
+  args: [<span class="string">'adjustSpeed'</span>, 0.1],
+});
+<span class="keyword">const</span> newSpeed = results?.[0]?.result;</pre>
+
+      <div class="gotcha"><strong>Gotcha:</strong> <code>executeScript({func})</code> runs the function in a fresh scope — it cannot close over variables from the caller. Pass data via the <code>args</code> array. Return values come back as <code>results[0].result</code>.</div>
+    `
+  },
+
+  'tab-to-window': {
+    title: 'Tab to Window',
+    desc: 'Move the active tab (and any highlighted tabs) to a new browser window. Triggered by Alt+X or popup button.',
+    prompt: 'Create a Chrome MV3 extension feature that moves the currently highlighted tabs to a new browser window using chrome.windows.create and chrome.tabs.move. Register a keyboard command Alt+X in the manifest and handle it in the service worker. Also wire it to a popup button via chrome.runtime.sendMessage.',
+    render: () => `
+      <div class="cards">
+        <div class="card">
+          <h3>APIs Used</h3>
+          <div><span class="api-tag">chrome.tabs.query</span> <span class="api-tag">chrome.windows.create</span> <span class="api-tag">chrome.tabs.move</span> <span class="api-tag">chrome.commands</span></div>
+        </div>
+        <div class="card">
+          <h3>Execution Context</h3>
+          <ul>
+            <li>Runs entirely in the <strong>service worker</strong></li>
+            <li>No content script or page injection needed</li>
+            <li>Triggered by <code>chrome.commands.onCommand</code> or popup message</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="section-label">Core Implementation (23 lines)</div>
+      <pre><span class="keyword">export async function</span> <span class="func">tabToWindow</span>() {
+  <span class="keyword">const</span> tabs = <span class="keyword">await</span> <span class="api">chrome.tabs</span>.<span class="func">query</span>({
+    currentWindow: <span class="keyword">true</span>,
+    highlighted: <span class="keyword">true</span>
+  });
+  <span class="keyword">if</span> (tabs.length === 0) <span class="keyword">return</span>;
+
+  <span class="keyword">const</span> activeTab = tabs.find(t => t.active) ?? tabs[0];
+
+  <span class="comment">// Create new window with the active tab</span>
+  <span class="keyword">const</span> newWindow = <span class="keyword">await</span> <span class="api">chrome.windows</span>.<span class="func">create</span>({
+    tabId: activeTab.id,
+    type: <span class="string">'normal'</span>,
+    focused: <span class="keyword">true</span>,
+  });
+
+  <span class="comment">// Move any additional highlighted tabs</span>
+  <span class="keyword">const</span> otherTabs = tabs.filter(t => t.id !== activeTab.id);
+  <span class="keyword">if</span> (otherTabs.length > 0 && newWindow.id !== <span class="keyword">undefined</span>) {
+    <span class="keyword">await</span> <span class="api">chrome.tabs</span>.<span class="func">move</span>(
+      otherTabs.map(t => t.id),
+      { windowId: newWindow.id, index: -1 }
+    );
+  }
+}</pre>
+
+      <div class="section-label">Manifest Command Registration</div>
+      <pre><span class="string">"commands"</span>: {
+  <span class="string">"tab-to-window"</span>: {
+    <span class="string">"suggested_key"</span>: { <span class="string">"default"</span>: <span class="string">"Alt+X"</span> },
+    <span class="string">"description"</span>: <span class="string">"Move tab to new window"</span>
+  }
+}</pre>
+      <div class="gotcha"><strong>Gotcha:</strong> Chrome limits extensions to <strong>4 custom commands</strong> + 1 free <code>_execute_action</code>. Use page-level key listeners for additional shortcuts.</div>
+
+      <div class="build-your-own">
+        <h3>Build Your Own</h3>
+        <ol>
+          <li>Add <code>"tabs"</code> to manifest permissions</li>
+          <li>Register a command in <code>"commands"</code> with a suggested key</li>
+          <li>Listen on <code>chrome.commands.onCommand</code> in service worker</li>
+          <li>Use <code>chrome.tabs.query</code> to find highlighted tabs</li>
+          <li>Call <code>chrome.windows.create({tabId})</code> to make the window</li>
+        </ol>
+      </div>
+    `
+  },
+
+  'merge-windows': {
+    title: 'Merge All Windows',
+    desc: 'Pull all tabs from every browser window into the current one. Preserves pinned tab state.',
+    prompt: 'Create a Chrome MV3 extension that merges all tabs from all browser windows into the currently active window. Query both normal and popup window types, use chrome.tabs.move to relocate tabs, and re-pin any tabs that were originally pinned.',
+    render: () => `
+      <div class="cards">
+        <div class="card">
+          <h3>APIs Used</h3>
+          <div><span class="api-tag">chrome.windows.getCurrent</span> <span class="api-tag">chrome.tabs.query</span> <span class="api-tag">chrome.tabs.move</span> <span class="api-tag">chrome.tabs.update</span></div>
+        </div>
+        <div class="card">
+          <h3>Key Insight</h3>
+          <ul>
+            <li>Query both <code>windowType: 'normal'</code> and <code>'popup'</code></li>
+            <li><code>chrome.tabs.move</code> accepts an <strong>array</strong> of tab IDs — batch move</li>
+            <li>Moving a pinned tab <strong>unpins it</strong> — must re-pin after move</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="section-label">Core Implementation (24 lines)</div>
+      <pre><span class="keyword">export async function</span> <span class="func">mergeWindows</span>() {
+  <span class="keyword">const</span> [currentWindow, normalTabs, popupTabs] = <span class="keyword">await</span> Promise.<span class="func">all</span>([
+    <span class="api">chrome.windows</span>.<span class="func">getCurrent</span>(),
+    <span class="api">chrome.tabs</span>.<span class="func">query</span>({ currentWindow: <span class="keyword">false</span>, windowType: <span class="string">'normal'</span> }),
+    <span class="api">chrome.tabs</span>.<span class="func">query</span>({ currentWindow: <span class="keyword">false</span>, windowType: <span class="string">'popup'</span> }),
+  ]);
+
+  <span class="keyword">const</span> tabs = [...normalTabs, ...popupTabs];
+  <span class="keyword">if</span> (tabs.length === 0) <span class="keyword">return</span>;
+
+  <span class="keyword">await</span> <span class="api">chrome.tabs</span>.<span class="func">move</span>(
+    tabs.map(t => t.id),
+    { windowId: currentWindow.id, index: -1 }
+  );
+
+  <span class="comment">// Re-pin tabs that were pinned in their original windows</span>
+  <span class="keyword">for</span> (<span class="keyword">const</span> tab <span class="keyword">of</span> tabs) {
+    <span class="keyword">if</span> (tab.pinned) {
+      <span class="api">chrome.tabs</span>.<span class="func">update</span>(tab.id, { pinned: <span class="keyword">true</span> });
+    }
+  }
+}</pre>
+      <div class="gotcha"><strong>Gotcha:</strong> This is <strong>irreversible</strong>. There is no undo for tab arrangement. Consider a confirmation prompt if distributing.</div>
+    `
+  },
+
+  'sort-tabs': {
+    title: 'Sort Tabs by URL',
+    desc: 'Alphabetically sort all non-pinned tabs in the current window by their URL.',
+    prompt: 'Create a Chrome extension feature that sorts all unpinned tabs in the current window alphabetically by URL. Use chrome.tabs.query to get all tabs, filter out pinned ones, sort with localeCompare, then chrome.tabs.move with the pinned count as start index.',
+    render: () => `
+      <div class="cards">
+        <div class="card">
+          <h3>APIs Used</h3>
+          <div><span class="api-tag">chrome.tabs.query</span> <span class="api-tag">chrome.tabs.move</span> <span class="api-tag">Array.sort</span> <span class="api-tag">String.localeCompare</span></div>
+        </div>
+        <div class="card">
+          <h3>Key Detail</h3>
+          <ul>
+            <li>Pinned tabs are <strong>excluded from sort</strong> — they stay in place</li>
+            <li>Start index for <code>tabs.move</code> = number of pinned tabs</li>
+            <li>Pass <strong>array of IDs</strong> to move — Chrome preserves order</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="section-label">Core Implementation (16 lines)</div>
+      <pre><span class="keyword">export async function</span> <span class="func">sortTabsByUrl</span>() {
+  <span class="keyword">const</span> tabs = <span class="keyword">await</span> <span class="api">chrome.tabs</span>.<span class="func">query</span>({ currentWindow: <span class="keyword">true</span> });
+
+  <span class="keyword">const</span> pinned = tabs.filter(t => t.pinned);
+  <span class="keyword">const</span> unpinned = tabs.filter(t => !t.pinned);
+
+  unpinned.<span class="func">sort</span>((a, b) => a.url.<span class="func">localeCompare</span>(b.url));
+
+  <span class="keyword">const</span> startIndex = pinned.length;
+  <span class="keyword">const</span> sortedIds = unpinned.map(t => t.id);
+
+  <span class="keyword">if</span> (sortedIds.length > 0) {
+    <span class="keyword">await</span> <span class="api">chrome.tabs</span>.<span class="func">move</span>(sortedIds, { index: startIndex });
+  }
+}</pre>
+    `
+  },
+
+  'speed-control': {
+    title: 'Keyboard Speed Control (D/S/R/G)',
+    desc: 'Change HTML5 video playback speed with keyboard shortcuts. D increases, S decreases, R resets to 1x, G jumps to preferred speed. All with toggle memory.',
+    prompt: 'Create a page-context script injected via chrome.scripting.executeScript that controls HTML5 video playback speed with keyboard shortcuts D (+0.1), S (-0.1), R (reset to 1x with toggle), G (preferred speed with toggle). Include input-focus guard to skip when typing, modifier key guard, speed clamping to 0.07-16x, and a brief overlay indicator.',
+    render: () => `
+      <div class="cards">
+        <div class="card">
+          <h3>APIs Used</h3>
+          <div><span class="api-tag">HTMLMediaElement.playbackRate</span> <span class="api-tag">document.addEventListener('keydown')</span> <span class="api-tag">event.preventDefault</span> <span class="api-tag">event.stopPropagation</span></div>
+        </div>
+        <div class="card">
+          <h3>Safety Guards</h3>
+          <ul>
+            <li><strong>Input guard:</strong> Skip if target is INPUT, TEXTAREA, SELECT, or contentEditable</li>
+            <li><strong>Role guard:</strong> Also check <code>role="textbox"</code> and <code>role="searchbox"</code></li>
+            <li><strong>Modifier guard:</strong> Skip if Ctrl, Alt, or Meta is held</li>
+            <li><strong>Speed clamp:</strong> <code>Math.min(Math.max(speed, 0.07), 16)</code></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="section-label">Input Focus Guard</div>
+      <pre><span class="keyword">function</span> <span class="func">isInputFocused</span>(target) {
+  <span class="keyword">if</span> (!target) <span class="keyword">return false</span>;
+  <span class="keyword">const</span> tag = target.tagName;
+  <span class="keyword">if</span> (tag === <span class="string">'INPUT'</span> || tag === <span class="string">'TEXTAREA'</span> || tag === <span class="string">'SELECT'</span>) <span class="keyword">return true</span>;
+  <span class="keyword">if</span> (target.isContentEditable) <span class="keyword">return true</span>;
+  <span class="keyword">const</span> role = target.<span class="func">getAttribute</span>(<span class="string">'role'</span>);
+  <span class="keyword">if</span> (role === <span class="string">'textbox'</span> || role === <span class="string">'searchbox'</span>) <span class="keyword">return true</span>;
+  <span class="keyword">return false</span>;
+}</pre>
+
+      <div class="section-label">Toggle Memory Pattern (R and G keys)</div>
+      <pre><span class="keyword">let</span> previousSpeed = <span class="keyword">null</span>;
+
+<span class="keyword">function</span> <span class="func">resetSpeed</span>() {
+  <span class="keyword">const</span> current = <span class="func">roundSpeed</span>(video.playbackRate);
+  <span class="keyword">if</span> (current === 1.0 && previousSpeed !== <span class="keyword">null</span>) {
+    <span class="comment">// Already at 1x — restore previous speed</span>
+    <span class="func">setSpeed</span>(video, previousSpeed);
+    previousSpeed = <span class="keyword">null</span>;
+  } <span class="keyword">else</span> {
+    <span class="comment">// Save current, jump to 1x</span>
+    previousSpeed = current;
+    <span class="func">setSpeed</span>(video, 1.0);
+  }
+}</pre>
+
+      <div class="gotcha"><strong>Gotcha:</strong> Without the input guard, pressing D/S while typing in Gmail, Notion, or YouTube's search box will change video speed instead of typing. This is the #1 most reported bug in speed controller extensions.</div>
+    `
+  },
+
+  'toggle-display': {
+    title: 'Toggle Speed Display (V)',
+    desc: 'Press V to pin the speed indicator on the video permanently. Press again to hide.',
+    prompt: 'Add a V keyboard shortcut to a video speed controller that toggles a persistent speed badge overlay. When pinned, speed changes update the badge without it fading. When unpinned, the badge fades after 800ms.',
+    render: () => `
+      <div class="cards">
+        <div class="card">
+          <h3>Pattern: Conditional Timer</h3>
+          <ul>
+            <li>State variable: <code>let displayPinned = false</code></li>
+            <li>When pinned: skip the setTimeout fade-out</li>
+            <li>When unpinned: restore the 800ms fade timer</li>
+            <li>V key calls <code>toggleDisplay()</code> which flips the flag</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>DOM Overlay Pattern</h3>
+          <ul>
+            <li>Create div with <code>position: absolute</code> inside video parent</li>
+            <li>Set parent to <code>position: relative</code> if static</li>
+            <li><code>z-index: 2147483647</code> (max) to stay on top</li>
+            <li><code>pointer-events: none</code> — don't steal clicks</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="section-label">Core Pattern</div>
+      <pre><span class="keyword">let</span> displayPinned = <span class="keyword">false</span>;
+
+<span class="keyword">function</span> <span class="func">showSpeedIndicator</span>(video, speed) {
+  <span class="comment">// ... create/find indicator div ...</span>
+  indicator.textContent = speed.toFixed(2) + <span class="string">'x'</span>;
+  indicator.style.opacity = <span class="string">'1'</span>;
+
+  <span class="func">clearTimeout</span>(indicator._hideTimer);
+  <span class="keyword">if</span> (!displayPinned) {
+    indicator._hideTimer = <span class="func">setTimeout</span>(() => {
+      indicator.style.opacity = <span class="string">'0'</span>;
+    }, 800);
+  }
+}
+
+<span class="keyword">function</span> <span class="func">toggleDisplay</span>() {
+  displayPinned = !displayPinned;
+  <span class="keyword">if</span> (displayPinned) <span class="func">showSpeedIndicator</span>(video, currentSpeed);
+  <span class="keyword">else</span> indicator.style.opacity = <span class="string">'0'</span>;
+}</pre>
+    `
+  },
+
+  'video-detection': {
+    title: 'Auto Video Detection',
+    desc: 'Automatically detect new video and audio elements using MutationObserver, including dynamically created ones in SPAs.',
+    prompt: 'Create a MutationObserver that watches the entire document for new video and audio elements. Handle both directly added media elements and elements containing media children. Track discovered elements in a Set and register play/click listeners to track which video is active. Use scoring (playing > largest) to pick the best video to control.',
+    render: () => `
+      <div class="cards">
+        <div class="card">
+          <h3>APIs Used</h3>
+          <div><span class="api-tag">MutationObserver</span> <span class="api-tag">document.querySelectorAll</span> <span class="api-tag">Set</span> <span class="api-tag">document.contains</span></div>
+        </div>
+        <div class="card">
+          <h3>Video Selection Scoring</h3>
+          <ul>
+            <li>Playing + not ended: +10000 score</li>
+            <li>Size: <code>videoWidth * videoHeight</code></li>
+            <li>Highest score wins — playing always beats paused</li>
+            <li>Stale elements (removed from DOM) cleaned from Set</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="section-label">MutationObserver Pattern</div>
+      <pre><span class="keyword">const</span> videos = <span class="keyword">new</span> <span class="func">Set</span>();
+
+<span class="keyword">function</span> <span class="func">registerVideo</span>(el) {
+  <span class="keyword">if</span> (videos.has(el)) <span class="keyword">return</span>;
+  videos.<span class="func">add</span>(el);
+  el.<span class="func">addEventListener</span>(<span class="string">'play'</span>, () => { activeVideo = el; }, { passive: <span class="keyword">true</span> });
+  el.<span class="func">addEventListener</span>(<span class="string">'click'</span>, () => { activeVideo = el; }, { passive: <span class="keyword">true</span> });
+}
+
+<span class="keyword">function</span> <span class="func">scanForVideos</span>(root) {
+  root.<span class="func">querySelectorAll</span>(<span class="string">'video, audio'</span>).forEach(<span class="func">registerVideo</span>);
+}
+
+<span class="comment">// Initial scan</span>
+<span class="func">scanForVideos</span>(document);
+
+<span class="comment">// Watch for dynamically added elements</span>
+<span class="keyword">const</span> observer = <span class="keyword">new</span> <span class="func">MutationObserver</span>((mutations) => {
+  <span class="keyword">for</span> (<span class="keyword">const</span> mutation <span class="keyword">of</span> mutations) {
+    <span class="keyword">for</span> (<span class="keyword">const</span> node <span class="keyword">of</span> mutation.addedNodes) {
+      <span class="keyword">if</span> (node.nodeType !== Node.ELEMENT_NODE) <span class="keyword">continue</span>;
+      <span class="keyword">if</span> (node.tagName === <span class="string">'VIDEO'</span> || node.tagName === <span class="string">'AUDIO'</span>) {
+        <span class="func">registerVideo</span>(node);
+      } <span class="keyword">else if</span> (node.querySelectorAll) {
+        <span class="func">scanForVideos</span>(node);
+      }
+    }
+  }
+});
+
+observer.<span class="func">observe</span>(document.documentElement, {
+  childList: <span class="keyword">true</span>,
+  subtree: <span class="keyword">true</span>,
+});</pre>
+
+      <div class="gotcha"><strong>Gotcha:</strong> YouTube and SPAs create/destroy video elements during navigation without page reload. The MutationObserver handles this, but state (speed, overlay position) from the old video doesn't transfer to the new one.</div>
+    `
+  },
+
+  'volume-boost': {
+    title: 'Volume Boost (0-300%)',
+    desc: 'Per-tab volume control using Web Audio API GainNode, enabling amplification above the normal 100% browser limit.',
+    prompt: 'Create a Chrome extension popup feature with a volume slider that goes from 0% to 300%. Use chrome.scripting.executeScript to create a Web Audio AudioContext + MediaElementSource + GainNode per media element in the active tab. Store the gain node on the element itself (el.__pfGain) for reuse. Include AudioContext resume handling for autoplay policy.',
+    render: () => `
+      <div class="arch-diagram"><span class="context">┌─ Web Audio Graph (created per media element) ─────────┐</span>
+<span class="context">│</span>                                                       <span class="context">│</span>
+<span class="context">│</span>  <span class="highlight">&lt;video&gt;</span> <span class="arrow">──▶</span> MediaElementSource <span class="arrow">──▶</span> <span class="highlight">GainNode</span> <span class="arrow">──▶</span> destination
+<span class="context">│</span>                                     gain.value = 2.5
+<span class="context">│</span>                                     <span class="context">(= 250%)</span>
+<span class="context">│</span>                                                       <span class="context">│</span>
+<span class="context">│</span>  Stored on element: el.__pfGain = gainNode             <span class="context">│</span>
+<span class="context">│</span>                     el.__pfCtx  = audioContext          <span class="context">│</span>
+<span class="context">└───────────────────────────────────────────────────────┘</span></div>
+
+      <div class="cards">
+        <div class="card">
+          <h3>APIs Used</h3>
+          <div><span class="api-tag">AudioContext</span> <span class="api-tag">createMediaElementSource</span> <span class="api-tag">createGain</span> <span class="api-tag">GainNode.gain.value</span> <span class="api-tag">AudioContext.resume</span></div>
+        </div>
+        <div class="card">
+          <h3>Why Not HTMLMediaElement.volume?</h3>
+          <ul>
+            <li><code>el.volume</code> caps at 1.0 (100%)</li>
+            <li>GainNode has no upper limit — 6.0 = 600%</li>
+            <li>Once connected, <code>el.volume</code> is kept at 1.0</li>
+            <li>All amplification goes through the gain node</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="section-label">Web Audio Setup (runs in page context via executeScript)</div>
+      <pre><span class="keyword">func</span>: (g) => {
+  document.<span class="func">querySelectorAll</span>(<span class="string">'video, audio'</span>).forEach(el => {
+    <span class="keyword">if</span> (!el.__pfGain) {
+      <span class="keyword">try</span> {
+        <span class="keyword">const</span> ctx = <span class="keyword">new</span> <span class="func">AudioContext</span>();
+        <span class="keyword">const</span> source = ctx.<span class="func">createMediaElementSource</span>(el);
+        <span class="keyword">const</span> gainNode = ctx.<span class="func">createGain</span>();
+        source.<span class="func">connect</span>(gainNode);
+        gainNode.<span class="func">connect</span>(ctx.destination);
+        el.__pfGain = gainNode;
+        el.__pfCtx = ctx;
+        el.volume = 1.0; <span class="comment">// gain node controls level now</span>
+      } <span class="keyword">catch</span> {
+        el.volume = Math.<span class="func">min</span>(g, 1); <span class="comment">// fallback</span>
+        <span class="keyword">return</span>;
+      }
+    }
+    <span class="comment">// Resume if suspended (browser autoplay policy)</span>
+    <span class="keyword">if</span> (el.__pfCtx?.state === <span class="string">'suspended'</span>) el.__pfCtx.<span class="func">resume</span>();
+    el.__pfGain.gain.value = g;
+  });
+}</pre>
+
+      <div class="gotcha"><strong>Gotcha:</strong> <code>createMediaElementSource(el)</code> can only be called <strong>once per element</strong>. Calling it twice throws. That's why we check <code>el.__pfGain</code> first and store the node on the element.</div>
+
+      <div class="gotcha"><strong>Gotcha:</strong> Browsers require a <strong>user gesture</strong> to start AudioContext. If the context is suspended, call <code>ctx.resume()</code>. The popup slider interaction counts as a gesture.</div>
+    `
+  },
+
+  'audible-list': {
+    title: 'Audible Tabs List',
+    desc: 'Show all currently playing audio tabs in the popup. Click to switch to that tab.',
+    prompt: 'Create a Chrome extension popup section that queries all audible tabs using chrome.tabs.query({audible: true}), renders them as a clickable list with favicon and title, and switches to the clicked tab using chrome.tabs.update + chrome.windows.update. Auto-hide the section when no tabs are audible.',
+    render: () => `
+      <div class="cards">
+        <div class="card">
+          <h3>APIs Used</h3>
+          <div><span class="api-tag">chrome.tabs.query({audible:true})</span> <span class="api-tag">chrome.tabs.update</span> <span class="api-tag">chrome.windows.update</span></div>
+        </div>
+        <div class="card">
+          <h3>Pattern: Conditional Section</h3>
+          <ul>
+            <li>Section is <code>display:none</code> by default in HTML</li>
+            <li>Query on popup open — show only if tabs.length > 0</li>
+            <li>Each item renders <code>tab.favIconUrl</code> + <code>tab.title</code></li>
+            <li>Click handler: activate tab AND focus its window</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="section-label">Core Pattern</div>
+      <pre><span class="keyword">async function</span> <span class="func">loadAudibleTabs</span>() {
+  <span class="keyword">const</span> tabs = <span class="keyword">await</span> <span class="api">chrome.tabs</span>.<span class="func">query</span>({ audible: <span class="keyword">true</span> });
+
+  <span class="keyword">if</span> (tabs.length === 0) {
+    section.style.display = <span class="string">'none'</span>;
+    <span class="keyword">return</span>;
+  }
+  section.style.display = <span class="string">''</span>;
+
+  <span class="keyword">for</span> (<span class="keyword">const</span> tab <span class="keyword">of</span> tabs) {
+    <span class="keyword">const</span> item = document.<span class="func">createElement</span>(<span class="string">'button'</span>);
+    <span class="comment">// ... add favicon img + title span ...</span>
+
+    item.<span class="func">addEventListener</span>(<span class="string">'click'</span>, () => {
+      <span class="api">chrome.tabs</span>.<span class="func">update</span>(tab.id, { active: <span class="keyword">true</span> });
+      <span class="api">chrome.windows</span>.<span class="func">update</span>(tab.windowId, { focused: <span class="keyword">true</span> });
+      window.<span class="func">close</span>();
+    });
+  }
+}
+
+<span class="func">loadAudibleTabs</span>();  <span class="comment">// call on popup open</span></pre>
+
+      <div class="gotcha"><strong>Gotcha:</strong> <code>tab.favIconUrl</code> can be empty for some pages. Use a fallback or hide the img element. Also, tab titles can contain HTML entities — always use <code>textContent</code>, never <code>innerHTML</code>.</div>
+    `
+  },
+
+  'pause-all': {
+    title: 'Pause All Playing Tabs',
+    desc: 'Pause every video and audio element across all audible tabs. Available via popup button and Alt+P shortcut.',
+    prompt: 'Create a Chrome extension feature that pauses all media across all audible tabs. Query audible tabs, then for each tab use chrome.scripting.executeScript to run document.querySelectorAll("video, audio").forEach(el => el.pause()) in the MAIN world. Wire to both a popup button and an Alt+P keyboard command.',
+    render: () => `
+      <div class="cards">
+        <div class="card">
+          <h3>APIs Used</h3>
+          <div><span class="api-tag">chrome.tabs.query({audible})</span> <span class="api-tag">chrome.scripting.executeScript</span> <span class="api-tag">HTMLMediaElement.pause()</span></div>
+        </div>
+        <div class="card">
+          <h3>Two Entry Points</h3>
+          <ul>
+            <li><strong>Popup button:</strong> calls executeScript directly from popup.js</li>
+            <li><strong>Alt+P shortcut:</strong> handled by service worker via chrome.commands</li>
+            <li>Same core logic in both places — query audible, loop, executeScript</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="section-label">Service Worker Version</div>
+      <pre><span class="keyword">async function</span> <span class="func">pauseAllTabs</span>() {
+  <span class="keyword">const</span> tabs = <span class="keyword">await</span> <span class="api">chrome.tabs</span>.<span class="func">query</span>({ audible: <span class="keyword">true</span> });
+  <span class="keyword">for</span> (<span class="keyword">const</span> tab <span class="keyword">of</span> tabs) {
+    <span class="api">chrome.scripting</span>.<span class="func">executeScript</span>({
+      target: { tabId: tab.id },
+      world: <span class="string">'MAIN'</span>,
+      <span class="func">func</span>: () => {
+        document.<span class="func">querySelectorAll</span>(<span class="string">'video, audio'</span>)
+          .forEach(el => el.<span class="func">pause</span>());
+      },
+    }).<span class="func">catch</span>(() => {});
+  }
+}</pre>
+
+      <div class="section-label">Popup Version (with list refresh)</div>
+      <pre>btn.<span class="func">addEventListener</span>(<span class="string">'click'</span>, <span class="keyword">async</span> () => {
+  <span class="keyword">const</span> tabs = <span class="keyword">await</span> <span class="api">chrome.tabs</span>.<span class="func">query</span>({ audible: <span class="keyword">true</span> });
+  <span class="keyword">for</span> (<span class="keyword">const</span> tab <span class="keyword">of</span> tabs) {
+    <span class="api">chrome.scripting</span>.<span class="func">executeScript</span>({ <span class="comment">/* same as above */</span> });
+  }
+  <span class="comment">// Refresh audible list after tabs go silent</span>
+  <span class="func">setTimeout</span>(<span class="func">loadAudibleTabs</span>, 500);
+});</pre>
+    `
+  },
+};
+
+// --- State ---
+let activeFeature = 'tab-to-window';
+
+// --- Render ---
+function render() {
+  const f = features[activeFeature];
+  const content = document.getElementById('content');
+  content.innerHTML = `
+    <div class="feature-header">
+      <h2>${f.title}</h2>
+      <p class="desc">${f.desc}</p>
+    </div>
+    ${f.render()}
+  `;
+  document.getElementById('prompt-text').textContent = f.prompt;
+
+  document.querySelectorAll('.feature-btn').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.feature === activeFeature);
+  });
+}
+
+// --- Events ---
+document.querySelectorAll('.feature-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    activeFeature = btn.dataset.feature;
+    render();
+  });
+});
+
+document.getElementById('copy-btn').addEventListener('click', function() {
+  const text = document.getElementById('prompt-text').textContent;
+  navigator.clipboard.writeText(text).then(() => {
+    this.textContent = 'Copied!';
+    this.classList.add('copied');
+    setTimeout(() => {
+      this.textContent = 'Copy Prompt';
+      this.classList.remove('copied');
+    }, 1500);
+  });
+});
+
+// Initial render
+render();
+</script>
+</body>
+</html>
