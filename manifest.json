@@ -18,7 +18,12 @@
   },
   "permissions": [
     "tabs",
-    "storage"
+    "storage",
+    "scripting"
+  ],
+  "host_permissions": [
+    "http://*/*",
+    "https://*/*"
   ],
   "commands": {
     "tab-to-window": {

@@ -3,6 +3,21 @@ import { mergeWindows } from './features/tabs/merge-windows.js';
 import { sortTabsByUrl } from './features/tabs/sort-tabs.js';
 import { Actions } from './shared/constants.js';
 
+// --- Speed controller injection ---
+// Inject into pages when they finish loading (MAIN world = page context)
+chrome.tabs.onUpdated.addListener((tabId, changeInfo, tab) => {
+  if (changeInfo.status !== 'complete') return;
+  if (!tab.url?.startsWith('http')) return;
+
+  chrome.scripting.executeScript({
+    target: { tabId },
+    world: 'MAIN',
+    files: ['features/speed/inject.js'],
+  }).catch(() => {
+    // Silently fail for restricted pages
+  });
+});
+
 // Handle keyboard commands registered in manifest.json
 chrome.commands.onCommand.addListener((command) => {
   switch (command) {
