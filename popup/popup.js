@@ -35,7 +35,10 @@ async function getTabVolume(tabId) {
       world: 'MAIN',
       func: () => {
         const el = document.querySelector('video, audio');
-        return el ? Math.round(el.volume * 100) : null;
+        if (!el) return null;
+        // If we have a gain node, read from it; otherwise use element volume
+        if (el.__pfGain) return Math.round(el.__pfGain.gain.value * 100);
+        return Math.round(el.volume * 100);
       },
     });
     return results?.[0]?.result ?? null;
@@ -45,14 +48,36 @@ async function getTabVolume(tabId) {
 }
 
 async function setTabVolume(tabId, value) {
-  const vol = value / 100;
+  const gain = value / 100;
   await chrome.scripting.executeScript({
     target: { tabId },
     world: 'MAIN',
-    func: (v) => {
-      document.querySelectorAll('video, audio').forEach(el => { el.volume = v; });
+    func: (g) => {
+      document.querySelectorAll('video, audio').forEach(el => {
+        // Set up Web Audio graph on first use (needed for >100%)
+        if (!el.__pfGain) {
+          try {
+            const ctx = new AudioContext();
+            const source = ctx.createMediaElementSource(el);
+            const gainNode = ctx.createGain();
+            source.connect(gainNode);
+            gainNode.connect(ctx.destination);
+            el.__pfGain = gainNode;
+            el.__pfCtx = ctx;
+            // Keep element volume at max — gain node controls actual level
+            el.volume = 1.0;
+          } catch {
+            // Fallback: no Web Audio, clamp to 0-1
+            el.volume = Math.min(g, 1);
+            return;
+          }
+        }
+        // Resume AudioContext if suspended (browser autoplay policy)
+        if (el.__pfCtx?.state === 'suspended') el.__pfCtx.resume();
+        el.__pfGain.gain.value = g;
+      });
     },
-    args: [vol],
+    args: [gain],
   }).catch(() => {});
 }
 
