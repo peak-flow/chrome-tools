@@ -51,5 +51,17 @@
       "description": "Pause all playing tabs"
     }
   },
+  "content_scripts": [
+    {
+      "js": [
+        "features/youtube/youtube-settings.js",
+        "features/youtube/youtube-content.js"
+      ],
+      "css": ["features/youtube/youtube.css"],
+      "matches": ["*://www.youtube.com/*", "*://m.youtube.com/*"],
+      "run_at": "document_start",
+      "all_frames": true
+    }
+  ],
   "minimum_chrome_version": "110"
 }
