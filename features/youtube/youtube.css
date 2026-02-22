@@ -1,0 +1,476 @@
+/* Peakflow Tools — YouTube Declutter CSS
+   Uses HTML attribute selectors set by youtube-content.js
+   All features gated by html[global_enable="true"][feature="true"]
+   Shorthand: G = html[global_enable="true"] */
+
+
+/* ============================================================
+   ALWAYS-ON: Ad elements
+   ============================================================ */
+
+html[global_enable="true"] #masthead-ad,
+html[global_enable="true"] ytd-mealbar-promo-renderer,
+html[global_enable="true"] ytd-carousel-ad-renderer,
+html[global_enable="true"] .ytd-display-ad-renderer,
+html[global_enable="true"] ytd-ad-slot-renderer,
+html[global_enable="true"] ytd-action-companion-ad-renderer,
+html[global_enable="true"] ytd-engagement-panel-section-list-renderer[target-id="engagement-panel-ads"],
+/* Mobile ads */
+html[global_enable="true"] ytm-companion-ad-renderer,
+html[global_enable="true"] ytm-promoted-sparkles-web-renderer {
+  display: none !important;
+}
+
+
+/* ============================================================
+   GENERAL
+   ============================================================ */
+
+/* --- remove_all_shorts --- */
+html[global_enable="true"][remove_all_shorts="true"] a[title="Shorts"],
+html[global_enable="true"][remove_all_shorts="true"] *[is_short],
+html[global_enable="true"][remove_all_shorts="true"] ytd-reel-shelf-renderer,
+html[global_enable="true"][remove_all_shorts="true"] grid-shelf-view-model.ytGridShelfViewModelHostHasBottomButton.ytd-item-section-renderer.ytGridShelfViewModelHost,
+/* Mobile */
+html[global_enable="true"][remove_all_shorts="true"] ytm-reel-shelf-renderer {
+  display: none !important;
+}
+
+/* --- remove_video_thumbnails --- */
+html[global_enable="true"][remove_video_thumbnails="true"] ytd-thumbnail,
+html[global_enable="true"][remove_video_thumbnails="true"] ytm-media-item-thumbnail {
+  display: none !important;
+}
+
+/* --- blur_video_thumbnails --- */
+html[global_enable="true"][blur_video_thumbnails="true"] ytd-thumbnail img,
+html[global_enable="true"][blur_video_thumbnails="true"] ytm-media-item-thumbnail img {
+  filter: blur(15px);
+  transition: filter 0.3s;
+}
+html[global_enable="true"][blur_video_thumbnails="true"] ytd-thumbnail:hover img,
+html[global_enable="true"][blur_video_thumbnails="true"] ytm-media-item-thumbnail:hover img {
+  filter: none;
+}
+
+/* --- shrink_video_thumbnails --- */
+html[global_enable="true"][shrink_video_thumbnails="true"] ytd-thumbnail {
+  max-width: 120px !important;
+}
+html[global_enable="true"][shrink_video_thumbnails="true"] ytd-rich-grid-media {
+  --ytd-rich-grid-items-per-row: 6 !important;
+}
+
+/* --- disable_play_on_hover --- */
+html[global_enable="true"][disable_play_on_hover="true"] #video-preview,
+html[global_enable="true"][disable_play_on_hover="true"] ytd-video-preview,
+html[global_enable="true"][disable_play_on_hover="true"] #mouseover-overlay {
+  display: none !important;
+}
+
+
+/* ============================================================
+   BASIC (HOMEPAGE)
+   ============================================================ */
+
+/* --- remove_homepage --- */
+html[global_enable="true"][remove_homepage="true"] ytd-browse[page-subtype="home"] ytd-rich-grid-renderer > #contents,
+/* Mobile */
+html[global_enable="true"][remove_homepage="true"] ytm-browse-feed-renderer {
+  display: none !important;
+}
+
+/* --- remove_sidebar (video page recommendations) --- */
+html[global_enable="true"][remove_sidebar="true"] #secondary #related,
+html[global_enable="true"][remove_sidebar="true"] #secondary ytd-compact-video-renderer,
+html[global_enable="true"][remove_sidebar="true"] #secondary ytd-compact-radio-renderer,
+html[global_enable="true"][remove_sidebar="true"] #secondary ytd-compact-playlist-renderer {
+  display: none !important;
+}
+
+/* --- remove_end_of_video --- */
+html[global_enable="true"][remove_end_of_video="true"] .html5-endscreen,
+html[global_enable="true"][remove_end_of_video="true"] .ytp-fullscreen-grid-stills-container {
+  display: none !important;
+}
+
+
+/* ============================================================
+   HOMEPAGE
+   ============================================================ */
+
+/* --- remove_header --- */
+html[global_enable="true"][remove_header="true"] #masthead-container,
+html[global_enable="true"][remove_header="true"] ytd-masthead {
+  display: none !important;
+}
+html[global_enable="true"][remove_header="true"] ytd-app {
+  margin-top: 0 !important;
+  padding-top: 0 !important;
+}
+html[global_enable="true"][remove_header="true"] #page-manager {
+  margin-top: 0 !important;
+}
+
+/* --- remove_all_but_one --- */
+html[global_enable="true"][remove_all_but_one="true"] ytd-browse[page-subtype="home"] ytd-rich-grid-renderer > #contents > ytd-rich-grid-row:nth-child(n+2),
+html[global_enable="true"][remove_all_but_one="true"] ytd-browse[page-subtype="home"] ytd-rich-grid-renderer > #contents > ytd-rich-item-renderer:nth-child(n+5) {
+  display: none !important;
+}
+
+/* --- remove_extra_rows (Shorts shelves, Trending, Breaking News) --- */
+html[global_enable="true"][remove_extra_rows="true"] ytd-browse[page-subtype="home"] ytd-rich-section-renderer,
+html[global_enable="true"][remove_extra_rows="true"] ytd-browse[page-subtype="home"] ytd-rich-shelf-renderer {
+  display: none !important;
+}
+
+/* --- remove_infinite_scroll (homepage) --- */
+html[global_enable="true"][remove_infinite_scroll="true"] ytd-browse[page-subtype="home"] ytd-rich-grid-renderer > #contents > ytd-continuation-item-renderer,
+/* Mobile */
+html[global_enable="true"][remove_infinite_scroll="true"] div.rich-grid-renderer-contents > ytm-continuation-item-renderer {
+  display: none !important;
+}
+
+/* --- remove_playables --- */
+html[global_enable="true"][remove_playables="true"] ytd-rich-section-renderer[is-playables],
+html[global_enable="true"][remove_playables="true"] ytd-rich-section-renderer:has([is-playables]) {
+  display: none !important;
+}
+
+
+/* ============================================================
+   LEFT NAVIGATION BAR
+   Uses :has() (Chrome 105+, min_chrome_version is 110)
+   ============================================================ */
+
+/* --- remove_left_nav_bar --- */
+html[global_enable="true"][remove_left_nav_bar="true"] #guide,
+html[global_enable="true"][remove_left_nav_bar="true"] #guide-button,
+html[global_enable="true"][remove_left_nav_bar="true"] ytd-mini-guide-renderer,
+html[global_enable="true"][remove_left_nav_bar="true"] tp-yt-app-drawer {
+  display: none !important;
+}
+html[global_enable="true"][remove_left_nav_bar="true"] #page-manager {
+  margin-left: 0 !important;
+}
+
+/* --- only_show_playlists --- */
+html[global_enable="true"][only_show_playlists="true"] ytd-guide-section-renderer:not(:has(a[href*="list="])),
+html[global_enable="true"][only_show_playlists="true"] ytd-guide-subscribptions-section-renderer {
+  display: none !important;
+}
+
+/* --- remove_logo_link --- */
+html[global_enable="true"][remove_logo_link="true"] #logo a,
+html[global_enable="true"][remove_logo_link="true"] ytd-topbar-logo-renderer a {
+  pointer-events: none;
+  cursor: default;
+}
+
+/* --- remove_home_link --- */
+html[global_enable="true"][remove_home_link="true"] ytd-guide-entry-renderer:has(a[title="Home"]),
+html[global_enable="true"][remove_home_link="true"] ytd-mini-guide-entry-renderer:has(a[title="Home"]) {
+  display: none !important;
+}
+
+/* --- remove_explore_link --- */
+html[global_enable="true"][remove_explore_link="true"] ytd-guide-entry-renderer:has(a[title="Explore"]),
+html[global_enable="true"][remove_explore_link="true"] ytd-guide-entry-renderer:has(a[title="Trending"]),
+html[global_enable="true"][remove_explore_link="true"] ytd-mini-guide-entry-renderer:has(a[title="Explore"]),
+html[global_enable="true"][remove_explore_link="true"] ytd-mini-guide-entry-renderer:has(a[title="Trending"]) {
+  display: none !important;
+}
+
+/* --- remove_shorts_link --- */
+html[global_enable="true"][remove_shorts_link="true"] ytd-guide-entry-renderer:has(a[title="Shorts"]),
+html[global_enable="true"][remove_shorts_link="true"] ytd-mini-guide-entry-renderer:has(a[title="Shorts"]) {
+  display: none !important;
+}
+
+/* --- remove_subscriptions_link --- */
+html[global_enable="true"][remove_subscriptions_link="true"] ytd-guide-entry-renderer:has(a[title="Subscriptions"]),
+html[global_enable="true"][remove_subscriptions_link="true"] ytd-mini-guide-entry-renderer:has(a[title="Subscriptions"]) {
+  display: none !important;
+}
+
+
+/* ============================================================
+   LEFT NAVIGATION BAR SECTIONS
+   ============================================================ */
+
+/* --- remove_sub_section (channel list) --- */
+html[global_enable="true"][remove_sub_section="true"] ytd-guide-subscribptions-section-renderer {
+  display: none !important;
+}
+
+/* --- remove_quick_links_section (You / Library) --- */
+html[global_enable="true"][remove_quick_links_section="true"] ytd-guide-section-renderer:has(a[href="/feed/history"]),
+html[global_enable="true"][remove_quick_links_section="true"] ytd-guide-section-renderer:has(a[href="/feed/library"]) {
+  display: none !important;
+}
+
+/* --- remove_explore_section --- */
+html[global_enable="true"][remove_explore_section="true"] ytd-guide-section-renderer:has(a[href="/feed/trending"]),
+html[global_enable="true"][remove_explore_section="true"] ytd-guide-section-renderer:has(a[href="/gaming"]) {
+  display: none !important;
+}
+
+/* --- remove_more_section (More from YouTube) --- */
+html[global_enable="true"][remove_more_section="true"] ytd-guide-section-renderer:has(a[href*="youtube.com/premium"]),
+html[global_enable="true"][remove_more_section="true"] ytd-guide-section-renderer:has(a[href*="music.youtube"]) {
+  display: none !important;
+}
+
+/* --- remove_settings_section --- */
+html[global_enable="true"][remove_settings_section="true"] ytd-guide-section-renderer:has(a[href="/account"]),
+html[global_enable="true"][remove_settings_section="true"] ytd-guide-section-renderer:has(a[href*="report_history"]) {
+  display: none !important;
+}
+
+/* --- remove_footer_section --- */
+html[global_enable="true"][remove_footer_section="true"] #guide-links-primary,
+html[global_enable="true"][remove_footer_section="true"] #guide-links-secondary,
+html[global_enable="true"][remove_footer_section="true"] #footer,
+html[global_enable="true"][remove_footer_section="true"] ytd-guide-renderer #footer {
+  display: none !important;
+}
+
+
+/* ============================================================
+   VIDEO PLAYER - UI
+   ============================================================ */
+
+/* --- remove_overlay_suggestions --- */
+html[global_enable="true"][remove_overlay_suggestions="true"] .ytp-cards-teaser,
+html[global_enable="true"][remove_overlay_suggestions="true"] button.ytp-button.ytp-cards-button {
+  display: none !important;
+}
+
+/* --- remove_info_cards --- */
+html[global_enable="true"][remove_info_cards="true"] .ytp-cards-teaser,
+html[global_enable="true"][remove_info_cards="true"] .ytp-cards-button,
+html[global_enable="true"][remove_info_cards="true"] .iv-card,
+html[global_enable="true"][remove_info_cards="true"] .iv-card-content {
+  display: none !important;
+}
+
+/* --- remove_play_next_button --- */
+html[global_enable="true"][remove_play_next_button="true"] a.ytp-next-button,
+html[global_enable="true"][remove_play_next_button="true"] .ytp-next-button {
+  display: none !important;
+}
+
+/* --- remove_menu_buttons (Like, Share, Download, Clip, Save) --- */
+html[global_enable="true"][remove_menu_buttons="true"] #actions.ytd-watch-metadata ytd-menu-renderer,
+html[global_enable="true"][remove_menu_buttons="true"] ytd-watch-metadata #actions-inner {
+  display: none !important;
+}
+
+/* --- remove_clip_button --- */
+html[global_enable="true"][remove_clip_button="true"] ytd-menu-renderer yt-button-view-model:has(button[aria-label="Clip"]) {
+  display: none !important;
+}
+
+/* --- remove_video_likes --- */
+html[global_enable="true"][remove_video_likes="true"] #segmented-like-button,
+html[global_enable="true"][remove_video_likes="true"] ytd-segmented-like-dislike-button-renderer {
+  display: none !important;
+}
+
+/* --- remove_channel_subscribers --- */
+html[global_enable="true"][remove_channel_subscribers="true"] #owner-sub-count,
+html[global_enable="true"][remove_channel_subscribers="true"] #subscriber-count {
+  display: none !important;
+}
+
+/* --- remove_vid_description --- */
+html[global_enable="true"][remove_vid_description="true"] ytd-watch-metadata #description,
+html[global_enable="true"][remove_vid_description="true"] ytd-watch-flexy #description {
+  display: none !important;
+}
+
+/* --- remove_embedded_more_videos --- */
+html[global_enable="true"][remove_embedded_more_videos="true"] .ytp-endscreen-content,
+html[global_enable="true"][remove_embedded_more_videos="true"] .ytp-ce-element {
+  display: none !important;
+}
+
+
+/* ============================================================
+   VIDEO PLAYER - SIDEBAR
+   ============================================================ */
+
+/* --- remove_entire_sidebar (+ center content) --- */
+html[global_enable="true"][remove_entire_sidebar="true"] #secondary,
+html[global_enable="true"][remove_entire_sidebar="true"] #secondary-inner {
+  display: none !important;
+}
+html[global_enable="true"][remove_entire_sidebar="true"] #primary,
+html[global_enable="true"][remove_entire_sidebar="true"] #primary-inner,
+html[global_enable="true"][remove_entire_sidebar="true"] ytd-watch-flexy #columns #primary {
+  max-width: 100% !important;
+  margin: 0 auto !important;
+}
+
+/* --- remove_sidebar_infinite_scroll --- */
+html[global_enable="true"][remove_sidebar_infinite_scroll="true"] #secondary ytd-continuation-item-renderer {
+  display: none !important;
+}
+
+/* --- remove_extra_sidebar_tags --- */
+html[global_enable="true"][remove_extra_sidebar_tags="true"] #secondary yt-chip-cloud-renderer,
+html[global_enable="true"][remove_extra_sidebar_tags="true"] #secondary #header.ytd-item-section-renderer {
+  display: none !important;
+}
+
+/* --- remove_chat --- */
+html[global_enable="true"][remove_chat="true"] ytd-live-chat-frame,
+html[global_enable="true"][remove_chat="true"] #chat-container {
+  display: none !important;
+}
+
+
+/* ============================================================
+   COMMENTS
+   ============================================================ */
+
+/* --- remove_comments --- */
+html[global_enable="true"][remove_comments="true"] ytd-comments,
+html[global_enable="true"][remove_comments="true"] #comments {
+  display: none !important;
+}
+
+/* --- remove_comment_usernames --- */
+html[global_enable="true"][remove_comment_usernames="true"] #author-text.yt-simple-endpoint,
+html[global_enable="true"][remove_comment_usernames="true"] ytd-comment-renderer #author-text {
+  display: none !important;
+}
+
+/* --- remove_comment_profiles --- */
+html[global_enable="true"][remove_comment_profiles="true"] ytd-comment-renderer #author-thumbnail,
+html[global_enable="true"][remove_comment_profiles="true"] #author-thumbnail.ytd-comment-renderer {
+  display: none !important;
+}
+
+/* --- remove_comment_replies --- */
+html[global_enable="true"][remove_comment_replies="true"] ytd-comment-replies-renderer {
+  display: none !important;
+}
+
+/* --- remove_comment_upvotes --- */
+html[global_enable="true"][remove_comment_upvotes="true"] #vote-count-middle,
+html[global_enable="true"][remove_comment_upvotes="true"] ytd-comment-action-buttons-renderer #like-button,
+html[global_enable="true"][remove_comment_upvotes="true"] ytd-comment-action-buttons-renderer #dislike-button {
+  display: none !important;
+}
+
+
+/* ============================================================
+   SEARCH RESULTS
+   ============================================================ */
+
+/* --- remove_search_suggestions --- */
+html[global_enable="true"][remove_search_suggestions="true"] .sbdd_b,
+html[global_enable="true"][remove_search_suggestions="true"] ytd-search-suggestion-renderer,
+html[global_enable="true"][remove_search_suggestions="true"] .gsfi_a {
+  display: none !important;
+}
+
+/* --- remove_search_promoted --- */
+html[global_enable="true"][remove_search_promoted="true"] ytd-search ytd-promoted-sparkles-web-renderer,
+html[global_enable="true"][remove_search_promoted="true"] ytd-search ytd-ad-slot-renderer {
+  display: none !important;
+}
+
+/* --- remove_shorts_results --- */
+html[global_enable="true"][remove_shorts_results="true"] ytd-search ytd-reel-shelf-renderer,
+html[global_enable="true"][remove_shorts_results="true"] ytd-search ytd-video-renderer:has(ytd-thumbnail-overlay-time-status-renderer[overlay-style="SHORTS"]) {
+  display: none !important;
+}
+
+/* --- remove_results_description --- */
+html[global_enable="true"][remove_results_description="true"] ytd-search .metadata-snippet-container,
+html[global_enable="true"][remove_results_description="true"] ytd-search ytd-video-renderer .metadata-snippet-text {
+  display: none !important;
+}
+
+/* --- remove_extra_results (For You, People also watched, Trending) --- */
+html[global_enable="true"][remove_extra_results="true"] ytd-search ytd-horizontal-card-list-renderer,
+html[global_enable="true"][remove_extra_results="true"] ytd-search ytd-shelf-renderer,
+html[global_enable="true"][remove_extra_results="true"] ytd-search ytd-radio-renderer {
+  display: none !important;
+}
+
+/* --- remove_thumbnail_mouseover_effect --- */
+html[global_enable="true"][remove_thumbnail_mouseover_effect="true"] ytd-moving-thumbnail-renderer,
+html[global_enable="true"][remove_thumbnail_mouseover_effect="true"] #video-preview {
+  display: none !important;
+}
+
+/* --- remove_infinite_scroll_search --- */
+html[global_enable="true"][remove_infinite_scroll_search="true"] ytd-search ytd-continuation-item-renderer {
+  display: none !important;
+}
+
+
+/* ============================================================
+   SUBSCRIPTIONS PAGE
+   ============================================================ */
+
+/* --- remove_sub_shorts --- */
+html[global_enable="true"][remove_sub_shorts="true"] ytd-browse[page-subtype="subscriptions"] ytd-grid-video-renderer:has(ytd-thumbnail-overlay-time-status-renderer[overlay-style="SHORTS"]),
+html[global_enable="true"][remove_sub_shorts="true"] ytd-browse[page-subtype="subscriptions"] ytd-rich-item-renderer:has(ytd-thumbnail-overlay-time-status-renderer[overlay-style="SHORTS"]),
+html[global_enable="true"][remove_sub_shorts="true"] ytd-browse[page-subtype="subscriptions"] ytd-reel-shelf-renderer {
+  display: none !important;
+}
+
+/* --- remove_sub_live --- */
+html[global_enable="true"][remove_sub_live="true"] ytd-browse[page-subtype="subscriptions"] ytd-grid-video-renderer:has(ytd-thumbnail-overlay-time-status-renderer[overlay-style="LIVE"]),
+html[global_enable="true"][remove_sub_live="true"] ytd-browse[page-subtype="subscriptions"] ytd-rich-item-renderer:has(ytd-thumbnail-overlay-time-status-renderer[overlay-style="LIVE"]) {
+  display: none !important;
+}
+
+/* --- remove_sub_upcoming --- */
+html[global_enable="true"][remove_sub_upcoming="true"] ytd-browse[page-subtype="subscriptions"] ytd-grid-video-renderer:has(ytd-thumbnail-overlay-time-status-renderer[overlay-style="UPCOMING"]),
+html[global_enable="true"][remove_sub_upcoming="true"] ytd-browse[page-subtype="subscriptions"] ytd-rich-item-renderer:has(ytd-thumbnail-overlay-time-status-renderer[overlay-style="UPCOMING"]) {
+  display: none !important;
+}
+
+/* --- remove_sub_premiere --- */
+html[global_enable="true"][remove_sub_premiere="true"] ytd-browse[page-subtype="subscriptions"] ytd-grid-video-renderer:has(ytd-badge-supported-renderer [aria-label*="Premiere"]),
+html[global_enable="true"][remove_sub_premiere="true"] ytd-browse[page-subtype="subscriptions"] ytd-rich-item-renderer:has(ytd-badge-supported-renderer [aria-label*="Premiere"]) {
+  display: none !important;
+}
+
+/* --- remove_sub_vods --- */
+html[global_enable="true"][remove_sub_vods="true"] ytd-browse[page-subtype="subscriptions"] ytd-grid-video-renderer:has(ytd-badge-supported-renderer [aria-label*="Streamed"]),
+html[global_enable="true"][remove_sub_vods="true"] ytd-browse[page-subtype="subscriptions"] ytd-rich-item-renderer:has(ytd-badge-supported-renderer [aria-label*="Streamed"]) {
+  display: none !important;
+}
+
+
+/* ============================================================
+   OTHER
+   ============================================================ */
+
+/* --- remove_notif_bell --- */
+html[global_enable="true"][remove_notif_bell="true"] ytd-notification-topbar-button-renderer {
+  display: none !important;
+}
+
+/* --- remove_context (context info boxes) --- */
+html[global_enable="true"][remove_context="true"] ytd-info-panel-content-renderer,
+html[global_enable="true"][remove_context="true"] ytd-clarification-renderer {
+  display: none !important;
+}
+
+/* --- grayscale_mode --- */
+html[global_enable="true"][grayscale_mode="true"] ytd-app {
+  filter: grayscale(100%);
+}
+
+/* --- remove_playlist_suggestions --- */
+html[global_enable="true"][remove_playlist_suggestions="true"] ytd-compact-playlist-renderer,
+html[global_enable="true"][remove_playlist_suggestions="true"] ytd-playlist-renderer {
+  display: none !important;
+}
