@@ -8,107 +8,97 @@ body {
   width: 300px;
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   font-size: 13px;
-  color: #e0e0e0;
-  background: #1e1e1e;
+  color: #1a1a1a;
+  background: #fff;
 }
 
 .container {
-  padding: 12px;
+  padding: 10px;
 }
 
 .title {
   font-size: 14px;
   font-weight: 600;
-  margin-bottom: 12px;
-  color: #fff;
+  margin-bottom: 10px;
+  color: #000;
 }
 
-.section-title {
-  font-size: 11px;
-  font-weight: 500;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-  color: #888;
-  margin-bottom: 8px;
-}
-
-.action-btn {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  width: 100%;
-  padding: 8px 10px;
-  margin-bottom: 4px;
-  background: #2a2a2a;
-  border: 1px solid #3a3a3a;
-  border-radius: 6px;
-  color: #e0e0e0;
-  font-size: 13px;
-  cursor: pointer;
-  transition: background 0.15s;
-}
-
-.action-btn:hover {
-  background: #333;
-  border-color: #4a4a4a;
-}
-
-.action-btn:active {
-  background: #3a3a3a;
-}
-
-.btn-shortcut {
-  font-size: 11px;
-  color: #666;
-  font-family: monospace;
-}
+/* --- Sections --- */
 
 .section + .section {
-  margin-top: 12px;
-  padding-top: 12px;
-  border-top: 1px solid #333;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid #e5e5e5;
 }
 
 .section-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 8px;
+  margin-bottom: 6px;
 }
 
 .section-header .section-title {
   margin-bottom: 0;
 }
 
-.pause-all-btn {
-  padding: 3px 8px;
-  background: #3a2a2a;
-  border: 1px solid #5a3a3a;
-  border-radius: 4px;
-  color: #e88;
+.section-title {
   font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: #666;
+  margin-bottom: 6px;
+}
+
+/* --- Action Buttons --- */
+
+.action-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 7px 10px;
+  margin-bottom: 3px;
+  background: #f5f5f5;
+  border: 1px solid #e0e0e0;
+  border-radius: 6px;
+  color: #1a1a1a;
+  font-size: 13px;
   cursor: pointer;
   transition: background 0.15s;
 }
 
-.pause-all-btn:hover {
-  background: #4a3030;
-  border-color: #6a4a4a;
+.action-btn:hover {
+  background: #eee;
+  border-color: #d0d0d0;
 }
+
+.action-btn:active {
+  background: #e5e5e5;
+}
+
+.btn-shortcut {
+  font-size: 11px;
+  color: #999;
+  font-family: monospace;
+}
+
+/* --- Volume --- */
 
 .volume-row {
   display: flex;
   align-items: center;
   gap: 8px;
-  margin-bottom: 8px;
+  margin-bottom: 6px;
 }
 
 .volume-slider {
   flex: 1;
-  height: 6px;
+  height: 5px;
   -webkit-appearance: none;
   appearance: none;
-  background: #3a3a3a;
+  background: #ddd;
   border-radius: 3px;
   outline: none;
 }
@@ -116,15 +106,15 @@ body {
 .volume-slider::-webkit-slider-thumb {
   -webkit-appearance: none;
   appearance: none;
-  width: 16px;
-  height: 16px;
-  background: #e0e0e0;
+  width: 14px;
+  height: 14px;
+  background: #444;
   border-radius: 50%;
   cursor: pointer;
 }
 
 .volume-slider::-webkit-slider-thumb:hover {
-  background: #fff;
+  background: #222;
 }
 
 .volume-label {
@@ -132,27 +122,30 @@ body {
   font-size: 13px;
   min-width: 36px;
   text-align: right;
-  color: #fff;
+  color: #000;
 }
 
 .hint {
   text-align: center;
-  color: #666;
-  font-size: 12px;
-  margin-top: 6px;
+  color: #999;
+  font-size: 11px;
+  margin-top: 2px;
+  margin-bottom: 4px;
 }
+
+/* --- Audible Tabs --- */
 
 .audible-tab {
   display: flex;
   align-items: center;
   gap: 8px;
   width: 100%;
-  padding: 6px 10px;
+  padding: 5px 10px;
   margin-bottom: 2px;
-  background: #2a2a2a;
-  border: 1px solid #3a3a3a;
+  background: #f5f5f5;
+  border: 1px solid #e0e0e0;
   border-radius: 6px;
-  color: #e0e0e0;
+  color: #1a1a1a;
   font-size: 12px;
   cursor: pointer;
   transition: background 0.15s;
@@ -160,8 +153,8 @@ body {
 }
 
 .audible-tab:hover {
-  background: #333;
-  border-color: #4a4a4a;
+  background: #eee;
+  border-color: #d0d0d0;
 }
 
 .audible-tab-icon {
@@ -176,20 +169,178 @@ body {
   white-space: nowrap;
 }
 
-@media (prefers-color-scheme: light) {
-  body { background: #fff; color: #222; }
-  .title { color: #000; }
-  .section-title { color: #888; }
-  .section + .section { border-color: #ddd; }
-  .action-btn { background: #f5f5f5; border-color: #ddd; color: #222; }
-  .action-btn:hover { background: #eee; border-color: #ccc; }
-  .btn-shortcut { color: #999; }
-  .audible-tab { background: #f5f5f5; border-color: #ddd; color: #222; }
-  .audible-tab:hover { background: #eee; border-color: #ccc; }
-  .pause-all-btn { background: #fee; border-color: #dcc; color: #c44; }
-  .pause-all-btn:hover { background: #fdd; }
-  .volume-slider { background: #ddd; }
-  .volume-slider::-webkit-slider-thumb { background: #444; }
-  .volume-slider::-webkit-slider-thumb:hover { background: #222; }
-  .volume-label { color: #000; }
+.pause-all-btn {
+  padding: 3px 8px;
+  background: #fff0f0;
+  border: 1px solid #fcc;
+  border-radius: 4px;
+  color: #f85149;
+  font-size: 11px;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.pause-all-btn:hover {
+  background: #ffe0e0;
+  border-color: #f99;
+}
+
+/* --- iOS Toggle --- */
+
+.ios-toggle {
+  position: relative;
+  display: inline-block;
+  width: 38px;
+  height: 22px;
+  flex-shrink: 0;
+}
+
+.ios-toggle input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.ios-slider {
+  position: absolute;
+  cursor: pointer;
+  inset: 0;
+  background: #ccc;
+  border-radius: 11px;
+  transition: background 0.25s;
+}
+
+.ios-slider::before {
+  content: '';
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  left: 2px;
+  bottom: 2px;
+  background: #fff;
+  border-radius: 50%;
+  transition: transform 0.25s;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
+}
+
+.ios-toggle input:checked + .ios-slider {
+  background: #f85149;
+}
+
+.ios-toggle input:checked + .ios-slider::before {
+  transform: translateX(16px);
+}
+
+.ios-toggle input:disabled + .ios-slider {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+/* --- Accordion --- */
+
+.yt-accordions {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.accordion {
+  border: 1px solid #e5e5e5;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.accordion-header {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  padding: 5px 8px;
+  background: #fafafa;
+  border: none;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 500;
+  color: #333;
+  gap: 5px;
+  transition: background 0.15s;
+}
+
+.accordion-header:hover {
+  background: #f0f0f0;
+}
+
+.accordion-chevron {
+  font-size: 9px;
+  color: #999;
+  transition: transform 0.2s;
+  flex-shrink: 0;
+  width: 10px;
+  text-align: center;
+}
+
+.accordion.expanded .accordion-chevron {
+  transform: rotate(90deg);
+}
+
+.accordion-title {
+  flex: 1;
+  text-align: left;
+}
+
+.accordion-badge {
+  font-size: 10px;
+  font-weight: 600;
+  background: #f85149;
+  color: #fff;
+  padding: 0 5px;
+  border-radius: 8px;
+  min-width: 16px;
+  text-align: center;
+  line-height: 1.5;
+}
+
+.accordion-badge.zero {
+  background: #ddd;
+  color: #999;
+}
+
+.accordion-body {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.2s ease;
+}
+
+.accordion.expanded .accordion-body {
+  max-height: 500px;
+}
+
+/* --- Feature Rows --- */
+
+.feature-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 3px 10px;
+  font-size: 12px;
+  color: #333;
+  gap: 8px;
+}
+
+.feature-row:hover {
+  background: #f7f7f7;
+}
+
+.feature-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* --- YouTube disabled state --- */
+
+.yt-disabled .accordion {
+  opacity: 0.4;
+  pointer-events: none;
 }
