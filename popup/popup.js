@@ -365,10 +365,29 @@ function setYtGlobalState(enabled) {
 
 // --- Audible tabs list ---
 
+const pauseQuickBtn = document.getElementById('btn-pause-all-quick');
+
+async function pauseAllTabs() {
+  const tabs = await chrome.tabs.query({ audible: true });
+  for (const tab of tabs) {
+    chrome.scripting.executeScript({
+      target: { tabId: tab.id },
+      world: 'MAIN',
+      func: () => {
+        document.querySelectorAll('video, audio').forEach(el => el.pause());
+      },
+    }).catch(() => {});
+  }
+  setTimeout(loadAudibleTabs, 500);
+}
+
 async function loadAudibleTabs() {
   const tabs = await chrome.tabs.query({ audible: true });
   const section = document.getElementById('audible-section');
   const list = document.getElementById('audible-list');
+
+  // Show/hide quick pause button in Tab Management
+  pauseQuickBtn.style.display = tabs.length > 0 ? '' : 'none';
 
   if (tabs.length === 0) {
     section.style.display = 'none';
@@ -406,17 +425,5 @@ async function loadAudibleTabs() {
 
 loadAudibleTabs();
 
-document.getElementById('btn-pause-all').addEventListener('click', async () => {
-  const tabs = await chrome.tabs.query({ audible: true });
-  for (const tab of tabs) {
-    chrome.scripting.executeScript({
-      target: { tabId: tab.id },
-      world: 'MAIN',
-      func: () => {
-        document.querySelectorAll('video, audio').forEach(el => el.pause());
-      },
-    }).catch(() => {});
-  }
-  // Refresh the list after a brief delay
-  setTimeout(loadAudibleTabs, 500);
-});
+document.getElementById('btn-pause-all').addEventListener('click', pauseAllTabs);
+pauseQuickBtn.addEventListener('click', pauseAllTabs);
